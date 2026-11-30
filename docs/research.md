@@ -675,11 +675,11 @@ crickey uses these versions (D22), each the latest stable release when it was ch
 
 | Component | Version |
 |---|---|
-| Python | 3.15.0 |
-| uv | 0.13.6 |
+| Python | 3.15.2 |
+| uv | 0.13.10 |
 | MCP specification | 2026-07-28 |
 | Docker Engine | 29.8.2 |
-| Docker base image | `python:3.15.0-slim-trixie` |
+| Docker base image | `python:3.15.2-slim-trixie` |
 | GitHub Actions | `actions/checkout` v7, `astral-sh/setup-uv` v10, `docker/setup-qemu-action` v4, `docker/setup-buildx-action` v4, `docker/login-action` v4, `docker/metadata-action` v6, `docker/build-push-action` v7 |
 
 **Python packages (PyPI):** D21 says which ones crickey uses, and D39 the evals'; the rest were alternatives considered.

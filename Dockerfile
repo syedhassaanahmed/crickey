@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.10
 
-FROM ghcr.io/astral-sh/uv:0.13.9 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
 
 FROM python:3.15.2-slim-trixie AS build
 COPY --from=uv /uv /uvx /bin/
