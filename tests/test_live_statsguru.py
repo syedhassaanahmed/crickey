@@ -10,7 +10,7 @@ from stat_type_cases import REPRESENTATIVE_STAT_QUERIES, representative_query_pa
 from crickey.fetcher import Fetcher, Freshness
 from crickey.parsers import parse_results_page
 from crickey.query import StatsguruQuery
-from crickey.server import create_server
+from crickey.server import FETCH_BUDGET_SECONDS, create_server
 from crickey.settings import Settings
 
 pytestmark = [pytest.mark.live, pytest.mark.anyio]
@@ -98,7 +98,10 @@ def _live_urls() -> dict[str, str]:
 async def test_live_statsguru_results_parse_for_every_stat_type(fetcher: Fetcher) -> None:
     columns: dict[str, tuple[str, ...]] = {}
     for stat_type, url in _live_urls().items():
-        parsed = parse_results_page(await fetcher.fetch(url, freshness=Freshness.RECENT, budget=90))
+        # The answer tools' budget, which leaves room for all three retries.
+        parsed = parse_results_page(
+            await fetcher.fetch(url, freshness=Freshness.RECENT, budget=FETCH_BUDGET_SECONDS)
+        )
         assert parsed.no_records is False, stat_type
         assert parsed.totals.total and parsed.totals.total >= 1, stat_type
         assert len(parsed.table) >= 1, stat_type
